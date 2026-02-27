@@ -1,0 +1,46 @@
+{
+  "source": {
+    "host": "https://source.example.com:9200",
+    "auth": {
+      "username": "source-user",
+      "password": "source-pass",
+      "aws_region": null,
+      "aws_service_signing_name": null,
+      "insecure": false
+    }
+  },
+  "target": {
+    "host": "https://target.example.com:9200",
+    "auth": {
+      "username": "target-user",
+      "password": "target-pass",
+      "aws_region": null,
+      "aws_service_signing_name": null,
+      "insecure": false
+    }
+  },
+  "snapshot": {
+    "name": "reindex-from-snapshot",
+    "repo_name": "rfs_snapshot_repo",
+    "use_s3": true,
+    "create_if_missing": true,
+    "include_global_state": true,
+    "compression_enabled": false,
+    "index_allowlist": [],
+    "max_snapshot_rate_mb_per_node": 100,
+    "s3": {
+      "repo_uri": "s3://your-bucket/rfs/snapshots",
+      "region": "us-east-1",
+      "local_dir": "/tmp/rfs_s3_files",
+      "endpoint": null,
+      "role_arn": null,
+      "access_key_id": null,
+      "secret_access_key": null,
+      "session_token": null
+    },
+    "filesystem_repo_path": null
+  },
+  "workspace": {
+    "lucene_dir": "/tmp/rfs_lucene"
+  }
+}
